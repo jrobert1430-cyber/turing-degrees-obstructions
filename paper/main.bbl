@@ -1,0 +1,68 @@
+\begin{thebibliography}{10}
+
+\bibitem{jockuschshore1984}
+Carl~G. Jockusch and Richard~A. Shore.
+\newblock Pseudo-jump operators {II}: Transfinite iterations, hierarchies and minimal covers.
+\newblock {\em Journal of Symbolic Logic}, 49(4):1205--1236, 1984.
+
+\bibitem{jockuschsoare1970}
+Carl~G. Jockusch and Robert~I. Soare.
+\newblock Minimal covers and arithmetical sets.
+\newblock {\em Proceedings of the American Mathematical Society}, 25(4):856--859, 1970.
+
+\bibitem{kleenepost1954}
+Stephen~C. Kleene and Emil~L. Post.
+\newblock The upper semi-lattice of degrees of recursive unsolvability.
+\newblock {\em Annals of Mathematics}, 59(3):379--407, 1954.
+
+\bibitem{lachlanlebeuf1976}
+Alistair~H. Lachlan and Robert Lebeuf.
+\newblock Countable initial segments of the degrees of unsolvability.
+\newblock {\em Journal of Symbolic Logic}, 41(2):289--300, 1976.
+
+\bibitem{lerman1983degrees}
+Manuel Lerman.
+\newblock {\em Degrees of Unsolvability: Local and Global Theory}.
+\newblock Perspectives in Mathematical Logic. Springer-Verlag, Berlin, 1983.
+
+\bibitem{lermanshore1988}
+Manuel Lerman and Richard~A. Shore.
+\newblock Decidability and invariant classes for degree structures.
+\newblock {\em Transactions of the American Mathematical Society}, 310(2):669--692, 1988.
+
+\bibitem{miracult2026}
+{Mira-Cult}.
+\newblock Four-block ({$\Delta_4$}) definitions of arithmetic {T}uring degrees and a two-block lower bound.
+\newblock Unrefereed GitHub note \texttt{Mira-Cult/math}, commit \texttt{67e4d74}, \url{https://github.com/Mira-Cult/math/tree/67e4d741503d11e6968c076f398dd5fee39ecd55/notes/logic/turing-degree-four-block-definitions}, December 2026.
+
+\bibitem{posnerrobinson1981}
+David~B. Posner and Robert~W. Robinson.
+\newblock Degrees joining to {$\mathbf{0}'$}.
+\newblock {\em Journal of Symbolic Logic}, 46(4):714--722, 1981.
+
+\bibitem{roberts2026delta4}
+Josh Roberts.
+\newblock A rigidity-free reduction of the {T}uring jump and iterated jumps to a three-chart coding bridge in {$(\mathcal{D}, \le_T)$}.
+\newblock Companion Lean 4.36 repository \texttt{turing-degrees-delta4}, \url{https://github.com/jrobert1430-cyber/turing-degrees-delta4}, December 2026.
+
+\bibitem{roberts2026delta6}
+Josh Roberts.
+\newblock Uniform {$\Delta_6$}-definability of the {T}uring jump, iterated jumps, and every arithmetic degree in {$(\mathcal{D}, \le_T)$}.
+\newblock Companion Lean 4.36 repository \texttt{turing-degrees-delta6}, \url{https://github.com/jrobert1430-cyber/turing-degrees-delta6}, December 2026.
+
+\bibitem{shore2007}
+Richard~A. Shore.
+\newblock Direct and local definitions of the {T}uring jump.
+\newblock {\em Journal of Mathematical Logic}, 7(2):229--262, 2007.
+
+\bibitem{shoreslaman1999}
+Richard~A. Shore and Theodore~A. Slaman.
+\newblock Defining the {T}uring jump.
+\newblock {\em Mathematical Research Letters}, 6(6):711--722, 1999.
+
+\bibitem{slamanwoodin2005}
+Theodore~A. Slaman and W.~Hugh Woodin.
+\newblock Definability in degree structures.
+\newblock Unpublished monograph manuscript, \url{https://math.berkeley.edu/~slaman/talks/sw.pdf}, July 2005.
+
+\end{thebibliography}

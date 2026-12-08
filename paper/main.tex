@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Definability Obstructions in (D, <=T): A Lean 4.36 Map of Level-2 Lower Bounds and Level 3-5 Architecture Obstructions},
+  pdfauthor={Josh Roberts}
+}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+
+\emergencystretch=1.5em
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\leT}{\le_T}
+\newcommand{\zero}{\mathbf{0}}
+\newcommand{\code}[1]{{\normalfont\ttfamily\small\def\_{\textunderscore\penalty100\hskip0pt\relax}#1}}
+\newcommand{\cpath}[1]{{\normalfont\small\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Definability Obstructions in \texorpdfstring{$(\mathcal{D}, \le_T)$}{(D, <=\_T)}:\\A Lean 4.36 Map of Level-2 Lower Bounds\\and Level 3--5 Architecture Obstructions}}
+\author{Josh Roberts}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a standalone, zero-dependency Lean~4.36 formalization ($7{,}077$ LOC across $6$ modules, $60$ audited headline theorems, $0$~\code{sorry}, no custom \code{axiom} declarations) charting Level-2 first-order definability lower bounds and Level~3--5 proof-architecture obstructions in the pure partial-order language $\mathcal{L} = \{\le\}$ of the Turing degrees $(\D, \leT)$. Our kernel-verified library establishes: (i)~a logic-free mechanization of the Lerman--Shore $\Sigma_2$ lower bound and non-$\Sigma_2$-definability of every iterated jump $w = x^{(n)}$; (ii)~Proposition~S ($\Sigma_n \implies \Pi_n$ for singletons and total function graphs); (iii)~Full Theorem~A via a general finite-USL amalgam $W_L$ proving non-$\Pi_2$-definability of universal degrees with lower cone $\simeq L$ for every finite USL $|L| \ge 2$ (modulo explicit amalgam-embedding hypotheses); (iv)~Shore's countable $\Pi_2$ class $C_\omega$ in pure $\{\le\}$, Theorem~W (confinement of $\Pi_2$-transfer witnesses for $\zero'$ to $C_\omega$), Theorem~L (equivalence below $\zero''$ between bounded-$\Pi_2$ transfer and finite-USL end-extension \code{LSExt}), and the first undecided $\Sigma_2$ instance $Q''$ (\code{fTau}); and (v)~Level~3--5 architecture barriers for one-round persistence whose $\Sigma_2$ bridge graph cannot be flattened to $\Sigma_1$ (Lemmas~C/D, Theorem~3.A parameterized by \code{HasCuppingFamily}, coordinate shrinkability, Theorem~R, Theorem~Z, Proposition~B's syntactic $\Sigma_5$ budget, and explicit \code{Nonempty} consistency witnesses for every interface). None of these Level~3--5 architecture obstructions bounds the quantifier complexity of $w = x'$ itself.
+
+\medskip
+\noindent\textbf{MSC 2020:} 03D28 (Primary); 03D30, 03B35 (Secondary).\\
+\noindent\textbf{Keywords:} Turing degrees, quantifier-alternation complexity, Lerman--Shore, minimal degrees, Lean~4 formalization.
+\end{abstract}
+
+\section{Introduction and Overview}
+
+Understanding the sharp first-order quantifier-alternation complexity of the Turing jump $w = x'$ and of individual arithmetic degrees in $(\D, \leT)$ requires matching \emph{upper bounds} (explicit pure-$\{\le\}$ definitions such as our companion $\Delta_6$ formalization~\cite{roberts2026delta6} and conditional rigidity-free three-chart $\Delta_4$ reduction~\cite{roberts2026delta4}) against \emph{Level-2 definability lower bounds} and \emph{Level~3--5 proof-architecture obstructions}.
+
+Informal lower-bound arguments in degree theory frequently blur where classical order-theoretic hypotheses end and where first-order syntactic quantifier counts begin. Mechanizing this landscape in zero-dependency Lean~4.36 cleanly separates kernel-verified syntactic and order-theoretic implications from explicitly parameterized classical interfaces, each accompanied by a concrete \code{Nonempty} model witnessing non-vacuity. At Level~2, our general finite-USL amalgam $W_L$ (Theorem~A) proves $\Pi_2$-indistinguishability of universal-cone degrees for \emph{every nontrivial} finite lower-cone type $L$ ($|L| \ge 2$), strictly extending minimal-degree two-block arguments. At Levels~3--5, our barriers map the architectural cliff of one-round persistence: they explain why flattening one-round persistence's $\Sigma_2$ bridge to $\Sigma_1$ stalls, while leaving open qualitatively different mechanisms such as eliminating the outer universal persistence quantifier via multi-chart $\Sigma_2$ decoding and internal arithmetic exclusion~\cite{miracult2026,roberts2026delta4}. None of these Level~3--5 architecture obstructions bounds the definability of $w = x'$ itself; cf.\ the conditional $\Delta_4$ reduction of~\cite{roberts2026delta4}.
+
+This manuscript accompanies the standalone repository \code{turing-degrees-obstructions} (companion to \code{turing-degrees-delta6}~\cite{roberts2026delta6} and \code{turing-degrees-delta4}~\cite{roberts2026delta4}), available at \url{https://github.com/jrobert1430-cyber/turing-degrees-obstructions}. Every Lean~4.36 theorem compiles cleanly via \code{lake build} ($16/16$ jobs, $0$ warnings) and passes \cpath{scripts/audit_axioms.lean} with all $60$ audited headline theorems depending strictly on \code{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[t]
+\centering
+\caption{Module inventory of \code{turing-degrees-obstructions} (Lean~4.36.0, zero external dependencies; root \cpath{TuringObstructions.lean} adds $6$ LOC for $7{,}077$ total LOC).}
+\label{tab:modules}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l r >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module} & \textbf{LOC} & \textbf{Core Verified Contents} \\
+\midrule
+\cpath{SyntaxBase.lean} & $999$ & Pure $\{\le\}$ AST, \code{Prenex}, \code{InSigma}/\code{InPi}, \code{fIsMin}, \code{eval\_andList\_iff}, \code{DegreePosetZero} \\
+\cpath{LermanShoreKP.lean} & $579$ & \code{Sigma2Homogeneity}, Kleene--Post end-extension, \code{LermanKPPoset} \\
+\cpath{Level2And3.lean} & $2{,}319$ & \code{USL0}, Props.~S/T/E, \code{DirectSumOmega} (Thm.~Z), \code{AmalgamUSL} (Thm.~A), jump non-$\Sigma_2$ \\
+\cpath{Level2Confinement.lean} & $1{,}771$ & Shore's $C_\omega$ in pure $\{\le\}$, Thm.~W, Thm.~L, $Q''$ (\code{fTau}), Prop.~B \\
+\cpath{Sigma1Obstruction.lean} & $765$ & Lemmas~C/D, Thm.~3.A, coordinate shrinkability, Thm.~R, $0$-round coding barrier \\
+\cpath{NonVacuity.lean} & $638$ & Concrete \code{Nonempty} models (\code{CofiniteColumns}, \code{PowModFin}, \code{SqModel}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Level 2: \texorpdfstring{$\Sigma_2$}{Sigma\_2} Impossibility, Full Theorem A, and Confinement of \texorpdfstring{$\Pi_2$}{Pi\_2} Witnesses}
+
+\begin{theorem}[Lerman--Shore $\Sigma_2$ Lower Bound \& Jump Non-$\Sigma_2$]
+In \cpath{LermanShoreKP.lean} and \cpath{Level2And3.lean}, for any poset $(D, \le, \zero)$ satisfying the logic-free order-theoretic interface \code{LermanKPPoset} (abstracting Kleene--Post~\cite{kleenepost1954} end-extensions and Lerman--Shore~\cite{lermanshore1988} finite embeddings), no nonzero element $d \neq \zero$ is definable by an \code{InSigma 2} formula in pure $\{\le\}$, and no function $F : D \to D$ with $F(\zero) \neq \zero$ (in particular $w = x^{(n)}$ for any $n \ge 1$) has an \code{InSigma 2}-definable graph.
+\end{theorem}
+
+\begin{theorem}[Full Theorem A via General Finite-USL Amalgam $W_L$; \cpath{Level2And3.lean}]
+Let $L$ be any nontrivial finite upper semilattice with least element ($|L| \ge 2$). The amalgam $W_L = \bigoplus_L V_i$ over a countable family $\{V_i\}$ of finite USL extensions of $L$ embeds every $V_i$ as a principal ideal fixing $L$ pointwise (\code{AmalgamUSL.embed\_is\_ideal}, \code{embed\_comm\_L}). Call an element $e \in D$ with lower cone $\simeq L$ \emph{$L$-universal} (formalized by the hypothesis \code{hUniv}) if every finite USL $U_{\mathrm{fin}} \subset D$ containing the copy of $L$ below $e$ is isomorphic over $L$ to some $V_k$. Assuming (a)~\code{LermanKPPoset}, (b)~\code{hUniv}, and (c)~an order- and join-preserving embedding $\tau : \bigoplus_\omega W_L \hookrightarrow D$ fixing $\zero$ (realized in $\D$ via Lachlan--Lebeuf~\cite{lachlanlebeuf1976} initial segments), infinitely many $L$-universal elements in the image of $\tau$ fail to be \code{InPi 2}-definable (\code{AmalgamUSL.universal\_finite\_cone\_degree\_inPi2}).
+\end{theorem}
+
+\begin{remark}[Relation to Mira-Cult (Dec.\ 7, 2026)]
+An independent, unrefereed, non-formalized note~\cite{miracult2026} (\cpath{two-block-lower-bound.md}) constructs a computable host lattice $L \times L$ of marked-atom finite lattices, embeds it below $\zero'$ via Lerman~\cite[Ch.~XII, Thm.~5.1]{lerman1983degrees}, and uses random-real end-extensions to show that two distinct minimal degrees below $\zero'$ share identical parameter-free $\Pi_2/\Sigma_2$ $1$-types. Our Lean-mechanized \code{AmalgamMin} and general \code{AmalgamUSL} (Full Theorem~A) extend universal-cone $\Pi_2$-indistinguishability to arbitrary nontrivial finite USL lower-cone types $L$, while placing concrete witnesses strictly below $\zero'$ remains paper-level.
+\end{remark}
+
+\begin{theorem}[Countable $\Pi_2$ Class $C_\omega$, Theorem~W, and Theorem~L; \cpath{Level2Confinement.lean}]
+Shore's class $C_\omega = \{x \mid \forall z\,(z \vee x \text{ is not a minimal cover of } z)\}$ is literally \code{InPi 2} in pure $\{\le\}$ (\code{cOmega\_inPi2}, \code{eval\_cOmega\_iff}). Assuming Jockusch--Soare~\cite{jockuschsoare1970} ($\zero' \in C_\omega$) and Jockusch--Shore~\cite{jockuschshore1984} ($C_\omega \subseteq \mathcal{A}$, where $\mathcal{A}$ denotes the arithmetical degrees), $C_\omega$ is a countable $\Pi_2$ class containing $\zero'$, contrasting sharply with $\Sigma_2$ classes of size $2^{\aleph_0}$. Any witness $e \neq \zero'$ to $\mathrm{Th}_{\Pi_2}(\D, \zero') \subseteq \mathrm{Th}_{\Pi_2}(\D, e)$ must lie in $C_\omega$ and neither be a minimal cover nor have a strong minimal cover (\code{pi2\_witness\_confinement}). Below a top degree $e$, bounded-$\Pi_2$ transfer from $d$ is equivalent to finite-USL end-extension \code{LSExt} below $e$ (\code{bounded\_pi2\_transfer\_iff}, parameterized explicitly by \code{LSInitCopy} and \code{LSExt}), with \code{fTau} isolating the first undecided $\Sigma_2$ instance $Q''$ (refuted under \code{LSExt} via a $7$-element extension poset).
+\end{theorem}
+
+\begin{remark}[Scope of the \code{LSInitCopy}/\code{LSExt} Interface]
+Lerman and Shore~\cite{lermanshore1988} prove decidability of the $\forall\exists$-theory of $\D(\le \zero')$ by combining finite-lattice initial-segment embeddings with top $\zero'$ (so the lattice minus its top forms an initial segment of $\D(\le \zero')$) with extension-of-embeddings theorems below $\zero'$. In Lean, Theorem~L treats \code{LSInitCopy} and \code{LSExt} as explicit parameterized hypotheses (verified non-vacuous via \code{PowModFin} in \cpath{NonVacuity.lean}); matching our general USL signature of \code{LSInitCopy} (which omits a least-element requirement on $U$ and covers arbitrary finite non-distributive quotients joining to the top) to concrete instances in $\D(\le \zero')$ or $\D(\le \zero'')$ remains an explicit external boundary documented in \cpath{docs/VERIFICATION_BOUNDARY.md}.
+\end{remark}
+
+\section{Levels 3--5: \texorpdfstring{$\Sigma_1$}{Sigma\_1} Bridge, 0-Round, and One-Round Persistence Architecture Obstructions}
+
+\begin{proposition}[Lean-Verified Level~3--5 Obstruction \& Budget Components]
+In \cpath{Sigma1Obstruction.lean} and \cpath{Level2Confinement.lean}, our Lean~4.36 library kernel-checks the following individual architectural lemmas:
+\begin{enumerate}
+  \item \textbf{Theorem~3.A (\code{theorem\_3A\_sigma1\_bridge\_nogo}):} Parameterized by the order-theoretic cupping interface \code{HasCuppingFamily} (instantiated in $\D$ at paper level via Posner--Robinson cupping~\cite{posnerrobinson1981} for $e \ge \zero'$), no single quantifier-free conjunction of $\{\le\}$-literals whose witness coordinates lie outside the strict lower cone $< e$ can pin $e$ from below (via Lemmas~C/D and countable-admissible coordinate shrinkability).
+  \item \textbf{Zero-Round and Cone-Rigidity Obstructions:} Theorem~R (\code{theorem\_R\_persistence\_along}), Theorem~Z (\code{theorem\_Z\_direct\_sum\_zero\_round}), and the zero-round ideal-coding barrier (\code{zero\_round\_ideal\_coding\_obstruction}, $d \ne \zero$).
+  \item \textbf{Syntactic Bookkeeping Upper Bounds:} Proposition~B (\code{sigma5\_budget}, showing that a $\Pi_4 \land \forall\exists\,\Sigma_3$ matrix under an outer $\exists$ lands in $\Sigma_5$, an upper-bound accounting lemma rather than an obstruction) and the syntactic totality lemma (\code{totality\_inPi2\_of\_sigma1\_graph}).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Architectural Synthesis and Boundary vs.\ Multi-Chart $\Sigma_2$ Constructions]
+Synthesizing Theorem~3.A, the zero-round barriers, and the $\Sigma_5$ quantifier budget indicates informally why no direct flattening of one-round persistence's $\Sigma_2$ bridge graph to $\Sigma_1$ reaches $\Delta_5$; note that this overarching architectural conclusion is a paper-level synthesis rather than a single Lean theorem. Crucially, these Level~3--5 obstructions strictly govern \emph{one-round persistence whose $\Sigma_2$ bridge graph cannot be flattened to $\Sigma_1$} (the architecture used in Shore--Slaman~\cite{shoreslaman1999}, Shore~\cite{shore2007}, and our $\Delta_6$ formalization~\cite{roberts2026delta6}). They do \emph{not} bound the definability of $w = x'$ itself and do not obstruct constructions that eliminate the outer universal persistence quantifier $\forall z$ altogether---specifically, the unrefereed, non-formalized four-block ($\Delta_4$) arithmetic-singleton proposal of~\cite{miracult2026} (using three nested charts, a $\Sigma_2$ XOR-meet decoder, and Slaman--Woodin~\cite[Thm.~4.1.7]{slamanwoodin2005} arithmetic exclusion inside $\Pi_3$, relying on global rigidity of $\D$), and our companion Lean~4.36 conditional rigidity-free $\Delta_4$ reduction for $w = x'$ and $w = x^{(k)}$~\cite{roberts2026delta4} (which replaces global rigidity with Shore--Slaman jump preservation~\cite{shoreslaman1999}).
+\end{remark}
+
+\section{Non-Vacuity, Verification Boundary, and Disclosure}
+
+\cpath{NonVacuity.lean} supplies explicit kernel-checked \code{Nonempty} consistency witnesses for every parameterized interface in this repository: \code{CofiniteColumns} (\code{nonempty\_independentColumnFamily}), \code{PowModFin} (\code{nonempty\_LSExt}), and \code{SqModel} $2 \times 2$ ideals (\code{nonempty\_zeroRoundIdealCoding}, \code{nonempty\_routeBModel}). Full boundary notes separating kernel-checked theorems from external literature interfaces are documented in \cpath{docs/VERIFICATION_BOUNDARY.md}, and a machine-readable receipt is stored in \cpath{verify/verification_receipt.json}.
+
+\paragraph{AI-Assistance Disclosure.}
+In preparing this formalization, documentation, and manuscript, the author used custom locally trained reasoning models and an automated verification harness developed by the author, alongside general-purpose large language model assistants (Gemini and Claude), to assist with proof search, modular refactoring, literature cross-checking, and manuscript editing. Every formal theorem claimed in this paper is kernel-checked by Lean~4.36.0 (\code{lake build} and \cpath{scripts/audit_axioms.lean}) with zero \code{sorry} and zero custom axioms; no LLM or external service is required to build or verify any result.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

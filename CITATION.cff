@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or manuscript draft, please cite it as below."
+title: "Definability Obstructions in (D, <=_T): A Lean 4.36 Map of Level-2 Lower Bounds and Level 3-5 Architecture Obstructions"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/jrobert1430-cyber/turing-degrees-obstructions"
+authors:
+  - family-names: "Roberts"
+    given-names: "Josh"
+license: MIT
+date-released: "2026-12-07"
+keywords:
+  - computability theory
+  - Turing degrees
+  - first-order definability
+  - quantifier complexity
+  - Lerman-Shore
+  - minimal degrees
+  - Lean 4
+abstract: >-
+  Zero-dependency Lean 4.36 formalization (6 modules, 7,077 LOC, 60 audited theorems, 0 sorry,
+  no custom axiom declarations) of first-order definability obstructions in the pure partial-order
+  language {<=} of the Turing degrees (D, <=_T): the Lerman-Shore Sigma_2 lower bound and jump
+  non-Sigma_2-definability; Proposition S (Sigma_n -> Pi_n for singletons/functions); Full Theorem A
+  (general finite-USL amalgam W_L ruling out Pi_2 definitions of universal degrees for every nontrivial
+  finite lower-cone type L with |L| >= 2); Shore's countable Pi_2 class C_omega, Theorem W witness confinement, Theorem L
+  local bounded-Pi_2 equivalence, and first undecided Sigma_2 instance Q'' (fTau); and the Level 3-5
+  obstructions (Lemmas C/D, Theorem 3.A, countable-admissible coordinate shrinkability, Theorem R
+  cone-rigidity reduction, Theorem Z direct-sum 0-round barrier, Proposition B Sigma_5 budget, and
+  explicit Nonempty consistency witnesses for all parameterized interfaces).

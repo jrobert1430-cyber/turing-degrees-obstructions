@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/jrobert1430-cyber/turing-degrees-obstructions",
+  "title": "Definability Obstructions in (D, <=_T): A Lean 4.36 Map of Level-2 Lower Bounds and Level 3-5 Architecture Obstructions",
+  "author": "Josh Roberts",
+  "verified_utc": "2026-12-07T21:52:00Z",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_modules": [
+    "TuringObstructions.lean",
+    "TuringObstructions/SyntaxBase.lean",
+    "TuringObstructions/LermanShoreKP.lean",
+    "TuringObstructions/Level2And3.lean",
+    "TuringObstructions/Level2Confinement.lean",
+    "TuringObstructions/Sigma1Obstruction.lean",
+    "TuringObstructions/NonVacuity.lean"
+  ],
+  "lean_total_loc": 7077,
+  "lake_build_jobs": 16,
+  "lake_build_errors": 0,
+  "lake_build_warnings": 0,
+  "sorry_count": 0,
+  "custom_axioms": 0,
+  "audited_headline_theorems": 60,
+  "allowed_axioms_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "companion_positive_repos": [
+    "turing-degrees-delta6 (9 modules, 13486 LOC, 80 audited theorems)",
+    "turing-degrees-delta4 (4 modules, 42 audited theorems)"
+  ],
+  "manuscript": {
+    "main_tex": "paper/main.tex",
+    "main_pdf": "paper/main.pdf",
+    "pages": 4,
+    "latex_warnings": 0,
+    "primary_category": "math.LO"
+  }
+}

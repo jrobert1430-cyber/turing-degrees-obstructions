@@ -1,0 +1,22 @@
+# Verification Boundary (`turing-degrees-obstructions`)
+
+All Lean theorems compile cleanly under `leanprover/lean4:v4.36.0` (`lake build`, `16/16` jobs, `7,077` LOC, `0` errors, `0` warnings, `0` `sorry`, no custom `axiom` declarations). Running `lake env lean scripts/audit_axioms.lean` confirms all **`60/60` audited headline theorems** depend strictly on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+## 1. Unconditionally Kernel-Verified in Lean 4.36
+
+| Module | Key Declarations | Scope |
+|---|---|---|
+| `SyntaxBase.lean` | `Formula`, `Prenex`, `InSigma`, `InPi`, `prenex_and_closed`, `prenexNeg_sound`, `fEq`/`fLt`/`fIsMin`, `DegreePosetZero`, `eval_andList_iff` | Pure $\mathcal{L} = \{\le\}$ syntax, prenex closure engine, minimal USL primitives |
+| `LermanShoreKP.lean` | `eval_qf_of_order_iso`, `LermanKPPoset.kleene_post_end_extension`, `toSigma2Homogeneity`, `no_nonzero_sigma2_definable`, `no_nonzero_sigma2_definable_of_lerman_kp` | Logic-free order-theoretic mechanization of Lerman–Shore (1988) $\Sigma_2$ lower bound |
+| `Level2And3.lean` | `sigma_n_singleton_imp_pi_n`, `sigma_n_func_imp_pi_n`, `fMinimalNoSMC_inPi2`, `pi2_transfer`, `DirectSumOmega.*`, `AmalgamMin.*`, `AmalgamUSL.*` | Props S/T, Lemma P, $I^{(\omega)}$, $W_{\min}$, general finite-USL amalgam $W_L$ |
+| `Level2Confinement.lean` | `cOmega_inPi2`, `eval_cOmega_iff`, `isMinimalCover_inSigma2`, `hasSMC_inSigma2`, `pi2_witness_confinement`, `tau_inSigma2`, `eval_tau_iff`, `tau_false_of_end_extension`, `sigma5_budget`, `totality_inPi2_of_sigma1_graph`, `totality_inPi3_of_sigma2_graph` | Shore's $C_\omega$ in pure $\{\le\}$, Theorem W, first undecided $Q''$ (`fTau`) + 7-element poset refutation, Prop. B, Totality Lemma |
+| `Sigma1Obstruction.lean` | `lemma_C_shrinking`, `lemma_D_growing`, `coordinate_config_shrinkable` | Shrinking/growing stability & countable-admissible coordinate shrinkability |
+| `NonVacuity.lean` | `nonempty_independentColumnFamily`, `PowModFin.lsExt_holds`, `nonempty_LSExt`, `nonempty_zeroRoundIdealCoding`, `nonempty_routeBModel` | Explicit `Nonempty` consistency models for every parameterized interface in this repo |
+
+## 2. Parameterized Reductions & Literature/PDF Verification Boundaries
+
+- **`LermanKPPoset` & Lachlan–Lebeuf Embeddings (`Level2And3.lean`):** Instantiating `LermanKPPoset` on actual $(\mathcal{D}_T, \le_T)$ (Lerman 1971 on $L \times L$ + Jockusch 1980 mutual 1-generics) and the Abraham–Shore (1986) + Suslin $2^{\aleph_0}$ cardinality lift remain paper-level.
+- **`LSInitCopy` & `LSExt` (`Level2Confinement.lean`, Theorem L):** Lerman–Shore (1988, *Trans. AMS* 310(2):669–692, `doi:10.1090/S0002-9947-1988-0973174-0`, `MR0973174`) prove decidability of the $\forall\exists$-theory of $\mathcal{D}(\le \mathbf{0}')$ using finite-lattice initial-segment embeddings with top $\mathbf{0}'$ and extension-of-embeddings theorems below $\mathbf{0}'$. Both `LSInitCopy` and `LSExt` are passed as explicit parameterized hypotheses in Lean (witnessed non-vacuous by `PowModFin`); instantiating our general USL signature of `LSInitCopy` (omitting a least-element constraint on $U$ and covering arbitrary non-distributive quotients joining to the top) on concrete degree intervals $\mathcal{D}(\le \mathbf{0}')$ or $\mathcal{D}(\le \mathbf{0}'')$ remains an explicit external interface boundary.
+- **Countability of $C_\omega$ (`countable_pi2_class_with_nonzero`):** Parameterized explicitly by Jockusch–Soare (1970: $\mathbf{0}' \in C_\omega$) and Jockusch–Shore (1984: $C_\omega \subseteq \mathcal{A}$).
+- **Cupping Family & Ideal-Coding Models (`Sigma1Obstruction.lean`):** `theorem_3A_sigma1_bridge_nogo` takes `HasCuppingFamily` (Posner–Robinson 1981); `theorem_R_*` takes `RouteBModel` (note: yields an isomorphism $J^* \cong I^*$, not $g = \mathrm{id}$); `zero_round_ideal_coding_obstruction` explicitly requires $d \ne \mathbf{0}$ and an isomorphism-invariant `Valid` interface.
+- **Scope Boundary vs. 3-Chart $\Sigma_2$ Constructions:** Proposition B, the Totality Lemma, and Theorem 3.A obstruct lowering **one-round persistence** with a **$\Sigma_1$ bridge** to $\Delta_5$; they do not obstruct multi-chart constructions without an outer universal persistence quantifier (such as Mira-Cult's Dec. 2026 unrefereed $\Delta_4$ arithmetic-singleton note or our companion Lean 4.36 rigidity-free $\Delta_4$ formalization `turing-degrees-delta4`).

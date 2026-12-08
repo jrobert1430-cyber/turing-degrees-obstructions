@@ -1,0 +1,6 @@
+name = "turing_degrees_obstructions"
+version = "0.1.0"
+defaultTargets = ["TuringObstructions"]
+
+[[lean_lib]]
+name = "TuringObstructions"
